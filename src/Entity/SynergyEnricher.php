@@ -57,11 +57,15 @@ class SynergyEnricher
             $setter = 'set'.ucfirst($property);
             if (str_ends_with($property, 'Id')) {
                 // on a une relation
+
+                // on enlève le Id pour avoir le nom de la propriété
+                // ex : setUserId => setUser
+                $realKey = substr($property, 0, -2);
+                $setter = 'set'.ucfirst($realKey);
+
                 if (null === $value || '' === $value) {
                     $value = null;
                 } else {
-                    $realKey = substr($property, 0, -2);
-                    $setter = 'set'.ucfirst($realKey);
                     $type = $this->propertyTypeExtractor->getType($entityClass, $realKey);
 
                     if($type instanceof NullableType) {

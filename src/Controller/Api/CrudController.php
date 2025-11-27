@@ -155,7 +155,7 @@ class CrudController extends AbstractController
         $entity = $this->SynergyEnricher->createOrEdit($entityClass, $body, $entity);
 
         // ACL will be executed on preUpdate event
-        $this->entityManager->persist($entity);
+         $this->entityManager->persist($entity);
         $this->entityManager->flush();
 
         $responseData = [
